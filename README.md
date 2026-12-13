@@ -27,7 +27,7 @@ Les données du livre sont reprises telles quelles. Quand une requête a besoin 
 
 ## Plannings des cas projet
 
-Le dossier `ms-project` contient le planning de départ des six cas projet, au format XML de MS Project. Ce format s'ouvre dans MS Project comme dans [ProjectLibre](https://www.projectlibre.com), gratuit, sous Windows, macOS et Linux.
+Le dossier `ms-project` contient le planning de départ des six cas projet et du projet de synthèse Atlas Hub, au format XML de MS Project. Ce format s'ouvre dans MS Project comme dans [ProjectLibre](https://www.projectlibre.com), gratuit, sous Windows, macOS et Linux.
 
 | Fichier | Cas | Ce qu'il contient |
 |---|---|---|
@@ -37,6 +37,7 @@ Le dossier `ms-project` contient le planning de départ des six cas projet, au f
 | `ms-project/cas_projet4_cellule_usinage.xml` | Cas projet 4, cellule d'usinage | 6 ressources, affectations, coûts fixes ; budget de 900 630 UM |
 | `ms-project/cas_projet5_chantier_5s.xml` | Cas projet 5, chantier 5S | 2 ressources surutilisées, planning non nivelé |
 | `ms-project/cas_projet6_code_barres.xml` | Cas projet 6, code-barres en réception | Budget de 190 000 UM, planification de référence enregistrée |
+| `ms-project/synthese_atlas_hub.xml` | Projet de synthèse Atlas Hub | 15 tâches en six phases, 7 ressources, deux jours chômés, échéance au 30 avril 2027 ; budget de 1 025 500 UM |
 
 Chaque fichier est l'état de départ de l'énoncé : à vous de faire les étapes du corrigé (planification à rebours, nivellement, avancement au jour 20…). Les cas raisonnés en numéros de jour démarrent le lundi 4 janvier 2027, qui est le jour 1.
 
@@ -85,7 +86,7 @@ Les douze scripts s'exécutent sans erreur sous PostgreSQL 19 (PGlite 0.6), et c
 
 Les variantes Access, MySQL et MariaDB n'ont pas été testées.
 
-Les six plannings donnent, une fois calculés, les dates, les durées et les coûts du corrigé (48 contrôles). Leur ouverture dans MS Project et ProjectLibre reste à vérifier.
+Les sept plannings donnent, une fois calculés, les dates, les durées et les coûts du corrigé (64 contrôles). Leur ouverture dans MS Project et ProjectLibre reste à vérifier.
 
 ## Licence
 

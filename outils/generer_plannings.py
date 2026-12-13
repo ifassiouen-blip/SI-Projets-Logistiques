@@ -24,8 +24,8 @@ FS, SS, FF = 1, 3, 0  # codes MSPDI des liaisons fin-début, début-début, fin-
 
 # ---------------------------------------------------------------- calendrier
 
-def jours_ouvres(chomes, n=200):
-    jours, d = [], DEBUT
+def jours_ouvres(chomes, debut=DEBUT, n=200):
+    jours, d = [], debut
     while len(jours) < n:
         if d.weekday() < 5 and d not in chomes:
             jours.append(d)
@@ -120,7 +120,7 @@ def cout_affectation(a, ressources, t):
 
 def generer(cas):
     chomes = set(cas.get("chomes", {}))
-    jours = jours_ouvres(chomes)
+    jours = jours_ouvres(chomes, cas.get("debut", DEBUT))
     plan = planifier(cas)
     ressources = {r["uid"]: r for r in cas.get("ressources", [])}
     affect = cas.get("affectations", [])
@@ -385,6 +385,59 @@ CAS = [
             t(6, "T6. Démarrage et tests", 5, [(5, FS, 0)], cout_fixe=30000),
         ],
     ),
+    dict(
+        fichier="synthese_atlas_hub", titre="Ouverture de la plateforme Atlas Hub",
+        societe="Atlas Hub", responsable="Chef de projet", monnaie="UM", phases=True,
+        debut=dt.date(2027, 3, 1),
+        notes="Projet de synthèse Atlas Hub. Début le lundi 1er mars 2027 ; entreprise fermée le "
+              "15 mars (inventaire) et le 9 avril 2027 (pont). Ouverture exigée au plus tard le "
+              "vendredi 30 avril 2027 (échéance posée sur le jalon 6.2). Montants en UM. "
+              "Le comité de pilotage (tâche répétitive) reste à créer.",
+        chomes={dt.date(2027, 3, 15): "Inventaire", dt.date(2027, 4, 9): "Pont"},
+        ressources=[
+            dict(uid=1, nom="Chef de projet", type=1, max=1, taux=250),
+            dict(uid=2, nom="Ingénieur logistique", type=1, max=1, taux=200),
+            dict(uid=3, nom="Consultant WMS", type=1, max=1, taux=450),
+            dict(uid=4, nom="Technicien", type=1, max=1, taux=110),
+            dict(uid=5, nom="Électricien", type=1, max=2, taux=95),
+            dict(uid=6, nom="Acheteur", type=1, max=1, taux=150),
+            dict(uid=7, nom="Formateur externe", type=1, max=1, taux=180),
+        ],
+        taches=[
+            dict(uid=100, nom="Lancement", duree=0, phase=True, enfants=[11, 12]),
+            t(11, "Réunion de lancement", 1),
+            t(12, "Cahier des charges", 5, [(11, FS, 0)]),
+            dict(uid=200, nom="Bâtiment", duree=0, phase=True, enfants=[21, 22, 23]),
+            t(21, "Travaux d'aménagement (quais, sol)", 15, [(12, FS, 0)], cout_fixe=420000),
+            t(22, "Portes sectionnelles et niveleurs de quai", 6, [(21, SS, 8)], cout_fixe=180000),
+            t(23, "Éclairage et sécurité incendie", 8, [(21, FF, 2)]),
+            dict(uid=300, nom="Équipements", duree=0, phase=True, enfants=[31, 32, 33]),
+            t(31, "Achat des chariots et transpalettes", 4, [(12, FS, 0)], cout_fixe=260000),
+            t(32, "Livraison des équipements", 10, [(31, FS, 0)]),
+            t(33, "Réception et contrôle des équipements", 2, [(32, FS, 0), (21, FS, 0)]),
+            dict(uid=400, nom="Système d'information", duree=0, phase=True, enfants=[41, 42, 43]),
+            t(41, "Paramétrage du WMS", 12, [(12, FS, 0)]),
+            t(42, "Interfaçage ERP–WMS", 6, [(41, FS, 0)]),
+            t(43, "Tests du WMS", 4, [(42, FS, 0), (33, FS, 0)]),
+            dict(uid=500, nom="Personnel", duree=0, phase=True, enfants=[51, 52]),
+            t(51, "Recrutement des caristes", 15, [(12, FS, 0)]),
+            t(52, "Formation des caristes (conduite et WMS)", 5, [(51, FS, 0), (43, FS, -2)]),
+            dict(uid=600, nom="Démarrage", duree=0, phase=True, enfants=[61, 62]),
+            t(61, "Marche à blanc", 3, [(52, FS, 0), (22, FS, 0), (23, FS, 0)]),
+            t(62, "Ouverture de la plateforme", 0, [(61, FS, 0)], echeance=43),
+        ],
+        affectations=[
+            dict(tache=11, res=1, unites=1), dict(tache=11, res=2, unites=1),
+            dict(tache=12, res=1, unites=1), dict(tache=12, res=2, unites=1),
+            dict(tache=22, res=4, unites=1), dict(tache=23, res=5, unites=2),
+            dict(tache=31, res=6, unites=1), dict(tache=33, res=4, unites=1),
+            dict(tache=41, res=2, unites=1), dict(tache=41, res=3, unites=1),
+            dict(tache=42, res=3, unites=1),
+            dict(tache=43, res=2, unites=1), dict(tache=43, res=3, unites=0.5),
+            dict(tache=51, res=1, unites=0.25), dict(tache=52, res=2, unites=0.5),
+            dict(tache=61, res=1, unites=1), dict(tache=61, res=2, unites=1),
+        ],
+    ),
 ]
 
 
@@ -414,6 +467,9 @@ ATTENDU = {
 }
 CAS1 = {1: ("04/01", "06/01"), 2: ("07/01", "14/01"), 3: ("15/01", "18/01"), 4: ("19/01", "22/01"),
         5: ("25/01", "01/02"), 6: ("02/02", "04/02")}
+ATLAS = {11: (1, 1), 12: (2, 6), 21: (7, 21), 22: (15, 20), 23: (16, 23), 31: (7, 10), 32: (11, 20),
+         33: (22, 23), 41: (7, 18), 42: (19, 24), 43: (25, 28), 51: (7, 21), 52: (27, 31), 61: (32, 34),
+         62: (35, 34)}  # jalon : fin du jour 34
 COUTS4 = {1: 8800, 2: 852640, 3: 7040, 4: 14880, 5: 7830, 6: 9440}
 
 
@@ -435,6 +491,12 @@ def controler(resultats):
     ecarts += [f"cas projet 4, coût de T{u}" for u, v in COUTS4.items() if couts[u] != v]
     if sum(couts.values()) != 900630:
         ecarts.append("cas projet 4, budget total")
+    plan, jours, couts = resultats["synthese_atlas_hub"]
+    ecarts += [f"Atlas Hub, tâche {u}" for u, jf in ATLAS.items() if (plan[u][0] + 1, plan[u][1]) != jf]
+    if sum(couts[t["uid"]] for t in CAS[-1]["taches"] if not t.get("phase")) != 1025500:
+        ecarts.append("Atlas Hub, budget total")
+    if jours[42].isoformat() != "2027-04-30":
+        ecarts.append("Atlas Hub, échéance au jour 43")
     if sum(resultats["cas_projet6_code_barres"][2].values()) != 190000:
         ecarts.append("cas projet 6, budget total")
     print("contrôle contre les corrigés :", "conforme" if not ecarts else "ÉCARTS " + ", ".join(ecarts))
