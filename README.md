@@ -86,7 +86,7 @@ Les douze scripts s'exécutent sans erreur sous PostgreSQL 19 (PGlite 0.6), et c
 
 Les variantes Access, MySQL et MariaDB n'ont pas été testées.
 
-Les sept plannings donnent, une fois calculés, les dates, les durées et les coûts du corrigé (64 contrôles). Leur ouverture dans MS Project et ProjectLibre reste à vérifier.
+Les sept plannings donnent, une fois calculés, les dates, les durées et les coûts du corrigé. Leur ouverture dans MS Project et ProjectLibre reste à vérifier.
 
 ## Licence
 
