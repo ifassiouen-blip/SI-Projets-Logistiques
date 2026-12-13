@@ -1,6 +1,8 @@
-# Concevoir le SI et piloter les projets d'un site industriel ou logistique : scripts SQL du livre
+# Concevoir le SI et piloter les projets d'un site industriel ou logistique : fichiers du livre
 
-Ce dépôt accompagne le livre. Il contient, pour chaque chapitre ou cas qui utilise SQL, un script complet : création des tables, données d'essai et requêtes du corrigé. Chaque requête est précédée du résultat attendu, tel que le livre l'annonce. Vous pouvez ainsi rejouer un corrigé, modifier une requête et voir tout de suite ce qui change.
+Ce dépôt accompagne le livre. Il contient les scripts SQL des cas SI et les plannings des cas projet.
+
+Pour chaque chapitre ou cas qui utilise SQL, le dossier `sql` contient un script complet : création des tables, données d'essai et requêtes du corrigé. Chaque requête est précédée du résultat attendu, tel que le livre l'annonce. Vous pouvez ainsi rejouer un corrigé, modifier une requête et voir tout de suite ce qui change.
 
 Les entreprises, les personnes et les chiffres sont fictifs. Les montants sont en unités monétaires (UM).
 
@@ -22,6 +24,31 @@ Les entreprises, les personnes et les chiffres sont fictifs. Les montants sont e
 | `sql/synthese_maisondirect.sql` | Projet de synthèse MaisonDirect | 17 tables, requêtes R1 à R10, faille du taux de TVA |
 
 Les données du livre sont reprises telles quelles. Quand une requête a besoin d'un cas que le livre ne montre pas (une machine sans panne, un CACES périmé, une boucle dans une nomenclature), quelques lignes sont ajoutées ; un commentaire le signale chaque fois. Les requêtes de contrôle sont d'abord jouées sur une base saine, qui ne doit rien renvoyer, puis sur une base où l'on a glissé des erreurs.
+
+## Plannings des cas projet
+
+Le dossier `ms-project` contient le planning de départ des six cas projet, au format XML de MS Project. Ce format s'ouvre dans MS Project comme dans [ProjectLibre](https://www.projectlibre.com), gratuit, sous Windows, macOS et Linux.
+
+| Fichier | Cas | Ce qu'il contient |
+|---|---|---|
+| `ms-project/cas_projet1_zone_picking.xml` | Cas projet 1, zone de picking | 7 tâches, calendrier avec la fermeture du 11 janvier 2027 |
+| `ms-project/cas_projet2_demenagement_magasin.xml` | Cas projet 2, déménagement d'un magasin | 11 tâches en trois phases, codes WBS |
+| `ms-project/cas_projet3_convoyeur.xml` | Cas projet 3, convoyeur | Liaisons avec décalage (FD+3j, DD+3j, FF+1j, FD-2j), échéance au jour 30 |
+| `ms-project/cas_projet4_cellule_usinage.xml` | Cas projet 4, cellule d'usinage | 6 ressources, affectations, coûts fixes ; budget de 900 630 UM |
+| `ms-project/cas_projet5_chantier_5s.xml` | Cas projet 5, chantier 5S | 2 ressources surutilisées, planning non nivelé |
+| `ms-project/cas_projet6_code_barres.xml` | Cas projet 6, code-barres en réception | Budget de 190 000 UM, planification de référence enregistrée |
+
+Chaque fichier est l'état de départ de l'énoncé : à vous de faire les étapes du corrigé (planification à rebours, nivellement, avancement au jour 20…). Les cas raisonnés en numéros de jour démarrent le lundi 4 janvier 2027, qui est le jour 1.
+
+Pour l'ouvrir dans MS Project : Fichier > Ouvrir, choisir le type « Format XML (*.xml) », puis « Ouvrir en tant que nouveau projet ». Enregistrez-le ensuite au format `.mpp` pour travailler.
+
+Les fichiers sont produits par `outils/generer_plannings.py` (Python 3, sans module à installer), qui contrôle aussi les dates et les coûts contre les résultats du corrigé :
+
+```bash
+python outils/generer_plannings.py
+```
+
+Les bases Access des cas SI viendront compléter ce dépôt.
 
 ## Rejouer les scripts sans rien installer d'autre que Node.js
 
@@ -57,6 +84,8 @@ Access n'accepte ni `CHECK` ni `DECIMAL` dans `CREATE TABLE`, et son SQL a ses p
 Les douze scripts s'exécutent sans erreur sous PostgreSQL 19 (PGlite 0.6), et chaque résultat a été comparé à celui qu'annonce le livre. Une requête du cas 6 (« présents depuis plus de 7 jours ») et deux de MaisonDirect (R2, R6) dépendent de la date du jour : leurs résultats attendus valent pour toute date postérieure à novembre 2026.
 
 Les variantes Access, MySQL et MariaDB n'ont pas été testées.
+
+Les six plannings donnent, une fois calculés, les dates, les durées et les coûts du corrigé (48 contrôles). Leur ouverture dans MS Project et ProjectLibre reste à vérifier.
 
 ## Licence
 
